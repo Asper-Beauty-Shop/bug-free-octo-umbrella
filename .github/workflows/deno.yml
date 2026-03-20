@@ -1,0 +1,33 @@
+name: Deno Edge Functions
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - 'supabase/**'
+  pull_request:
+    branches: ["main"]
+    paths:
+      - 'supabase/**'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup repo
+        uses: actions/checkout@v4
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Verify formatting
+        run: deno fmt --check supabase/
+
+      - name: Run linter
+        run: deno lint supabase/functions/
